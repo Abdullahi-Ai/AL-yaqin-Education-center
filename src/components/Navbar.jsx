@@ -10,7 +10,8 @@ const Navbar = ({ onNavigate, theme, toggleTheme }) => {
         const handleScroll = () => {
             const currentScrollY = window.scrollY;
 
-            if (isOpen) {
+            // Close mobile menu on scroll (User request: "make it disappear when scrolling")
+            if (isOpen && Math.abs(currentScrollY - lastScrollY) > 5) {
                 setIsOpen(false);
             }
 
@@ -20,7 +21,8 @@ const Navbar = ({ onNavigate, theme, toggleTheme }) => {
                 setScrolled(false);
             }
 
-            if (currentScrollY > lastScrollY && currentScrollY > 100) {
+            // Smart Navbar behavior
+            if (currentScrollY > lastScrollY && currentScrollY > 100 && !isOpen) {
                 setVisible(false);
             } else {
                 setVisible(true);
@@ -47,7 +49,7 @@ const Navbar = ({ onNavigate, theme, toggleTheme }) => {
 
     return (
         <nav
-            className={`fixed w-full z-50 transition-all duration-300 transform ${visible ? 'translate-y-0' : '-translate-y-full md:translate-y-0'
+            className={`fixed w-full z-50 transition-all duration-300 transform ${visible || isOpen ? 'translate-y-0' : '-translate-y-full md:translate-y-0'
                 } ${scrolled
                     ? 'bg-white/90 dark:bg-gray-900/90 backdrop-blur-md shadow-md py-2'
                     : 'bg-transparent py-4 md:py-6'
